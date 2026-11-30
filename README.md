@@ -1,77 +1,112 @@
-# Try-Speed — English & Thai Typing Practice
+# Try-Speed 1.1.0
 
-A typing practice web application for English and Thai, with custom durations, infinite mode, live WPM/CPM, and theme/color customization.
+Try-Speed is a browser-based typing practice app for English and Thai. Practice with timed or unlimited sessions, see your speed and accuracy as you type, and track personal bests across languages, difficulties, and durations.
 
-## Features
+Choose a 30-, 60-, or 120-second session, enter a custom duration, or keep typing in unlimited mode. Your language, themes, and practice records are saved in the browser.
 
-- **English / Thai Practice**:
-  - Switch **EN | TH** in the controls; the chosen language is saved locally.
-  - Thai Easy uses common short words; Medium adds upper/lower vowels and all four tone marks; Hard adds specialist vocabulary, long words, numbers and punctuation.
-  - Thai words are separated by single spaces for Spacebar practice. Switch your keyboard to Thai before typing.
-  - Thai text uses IBM Plex Sans Thai with Noto Sans Thai, Leelawadee UI and Tahoma fallbacks. Combining vowels and tone marks share a grapheme container, while each typed character gets immediate, independent correctness and backspace handling—even during IME composition.
-  - Personal bests are separated by language, difficulty and duration. Existing records are retained as English records. History shows EN/TH and CPM.
+## Key Features
 
-- **Developer / Coding Monospace Typography**:
-  - `JetBrains Mono` / Monospace styling across the interface and English arena, with a Thai-specific font for Thai practice.
-- **Custom Durations & Infinite (`inf`) Mode**:
-  - Choose between standard 30s, 60s, 120s, or click **Custom**.
-  - Enter any duration in seconds (e.g. `15`, `45`, `90`).
-  - Enter `inf` (or select `∞ inf`) for unlimited zen practice mode. Text continues automatically; use **Finish & Save** to record your results.
-  - Custom timed sessions accept whole numbers from 1 to 3600 seconds.
-- **Themes & Free Color Customization**:
-  - **Preset Developer Themes**: Matrix Green, Dracula, Cyberpunk Neon, Nord, Monokai, Catppuccin Mocha, Clean Light, and Default Dark.
-  - **Free Color Pickers**: Interactive color pickers for Accent/Caret and Background colors allowing complete customization.
-  - Automatically saves theme and custom colors to `localStorage`.
-- **Difficulty Tiers**:
-  - **Easy**: High-frequency lowercase words for muscle memory and rhythm.
-  - **Medium**: Randomized English words with punctuation and capitalization.
-  - **Hard**: Complex vocabulary, numbers, dates, parentheses, quotes, and punctuation.
-- **Real-Time Visual Feedback & Caret**:
-  - Correct characters highlighted in bright theme colors.
-  - Incorrect characters highlighted in red with underline.
-  - Dedicated visual markers for mistyped spaces.
-  - Monkeytype-style smooth sliding caret with retargeted easing, idle blink, active glow, and line-scrolling compensation.
-- **Dynamic Scoring**:
-  - Words Per Minute (Net WPM), Raw Gross WPM, and Characters Per Minute (CPM).
-  - Accuracy percentage.
-  - Correct and incorrect character counts.
-  - Backspace & `Ctrl` + `Backspace` support that recalculates scores dynamically.
-- **Local Persistence & Personal Bests**:
-  - Tracks personal best score per language, duration and difficulty mode.
-  - History drawer showing the latest 100 sessions and their summary statistics. Personal bests retain records from older sessions.
-  - Clear history option.
-- **Keyboard Navigation & Shortcuts**:
-  - `Tab` + `Enter` or `Ctrl` + `Enter`: Restart session with the same text.
-  - `Esc`: Generate new practice text.
-  - `Backspace`: Erase previous character.
-  - `Ctrl` + `Backspace`: Erase previous word.
+- **English and Thai practice** — Switch between `EN` and `TH`, with three difficulty levels for each language.
+- **Timed and unlimited sessions** — Set a whole-number duration from 1 to 3,600 seconds or choose `inf` to keep practicing without a time limit. Select **Finish & Save** to record an unlimited session.
+- **Real-time typing feedback** — See correct characters, mistakes, and mistyped spaces as you type. The sliding caret tracks input and scrolls with the text.
+- **Live scoring** — View net WPM, raw WPM, CPM, accuracy, and character counts. Scores update as you correct input.
+- **Session history and personal bests** — Review or clear the latest 100 sessions. Personal bests are tracked by language, difficulty, and duration and can retain older scores.
+- **Appearance settings** — Choose a preset theme or set your own accent, caret, and background colors.
+- **Typing sounds** — Use built-in switch sounds or upload a custom audio file, with volume and mute controls.
+- **Keyboard shortcuts** — Restart a session, generate new practice text, or erase characters and words without leaving the keyboard.
 
-## Running Locally
+## Tech Stack
 
-Serve the project over HTTP; opening `index.html` with a file URL does not reliably load its ES modules. Use Python or Node:
+| Area | Technologies |
+| --- | --- |
+| Frontend | HTML, CSS, JavaScript ES modules |
+| Fonts | JetBrains Mono, IBM Plex Sans Thai, Noto Sans Thai |
+| Browser storage | Web Storage API |
+| Typing audio | Web Audio API |
+| Testing and CI | Node.js 22+, Node.js test runner, GitHub Actions |
+
+## Project Structure
+
+```text
+try-speed/
+├── index.html       Application and controls
+├── css/             Layout, typing interface, and component styles
+├── js/              Typing engine, timer, text generation, storage, audio, and UI
+├── tests/           Unit and regression tests
+├── reports/         Project audit notes
+├── .github/         GitHub Actions workflow
+└── package.json     Node.js requirement and test command
+```
+
+## Related Documentation
+
+- [Project audit report](reports/project-audit-2026-09-20.md)
+- [Test workflow](.github/workflows/test.yml)
+
+### Running Locally
+
+Serve the project over HTTP so the browser can load its JavaScript modules. Run either command from the repository root.
 
 ```bash
 # Using Python
 python -m http.server 8080
 
-# Or using Node
+# Using Node.js
 npx serve . -l 8080
 ```
 
-Open `http://localhost:8080` in your web browser.
+Open [localhost:8080](http://localhost:8080) in your browser.
 
-## Running Tests
+### Running Tests
 
-Run all tests with Node.js 22 or newer (no npm dependencies to install):
+Use Node.js 22 or newer. The test suite runs without installing npm dependencies.
 
 ```bash
 npm test
 ```
 
-The suite includes session deadline/completion, exact elapsed scoring, infinite text continuation, composition input, storage recovery, modal focus, custom-audio persistence/playback, and Thai dictionary/rendering/scoring/legacy-record regressions.
+The suite covers session deadlines and completion, exact elapsed-time scoring, unlimited text continuation, input composition, storage recovery, modal focus, custom audio, Thai dictionaries and rendering, and compatibility with older records.
 
-Custom audio files must be smaller than 3.5 MiB and fit available browser storage. Upload errors keep the previous sound. Each key plays up to the first 0.25 seconds of the file, with at most 16 overlapping custom sounds. Mute stops active custom sounds; volume changes apply to sounds already playing.
+### Practice Settings
 
-Accuracy measures all keystrokes, including mistakes later erased. Net WPM measures correct characters still present; raw WPM includes all typed characters. Results use the same elapsed time as scoring.
+| Difficulty | English | Thai |
+| --- | --- | --- |
+| Easy | Common lowercase words | Short common words |
+| Medium | Randomized words with punctuation and capitals | Upper and lower vowels and all four tone marks |
+| Hard | Complex vocabulary, numbers, dates, quotes, parentheses, and punctuation | Specialist vocabulary, longer words, numbers, and punctuation |
 
-For both languages, CPM = correct characters / elapsed minutes, and WPM = correct characters / 5 / elapsed minutes. Spaces, Thai vowels and tone marks each count as one character; WPM is a standardized five-character unit, not a count of natural-language words. For example, 150 correct characters in 30 seconds gives 300 CPM and 60 WPM. Each displayed metric is rounded independently.
+Thai words are separated by single spaces for spacebar practice. Switch your keyboard to Thai before starting. Combining vowels and tone marks share a visual group, and each typed character receives immediate correctness feedback and can be erased independently during input method editor (IME) composition.
+
+JetBrains Mono is used for the interface and English text. Thai text uses IBM Plex Sans Thai with Noto Sans Thai, Leelawadee UI, and Tahoma as fallbacks. The caret slides as you type, blinks while idle, and glows during use.
+
+Available themes include Matrix Green, Dracula, Cyberpunk Neon, Nord, Monokai, Catppuccin Mocha, Clean Light, and Default Dark. The chosen theme and custom colors are saved in `localStorage`.
+
+History entries show the language and CPM. Records saved before Thai support are kept as English records.
+
+### Keyboard Shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| `Tab` then `Enter` or `Ctrl` + `Enter` | Restart with the same text |
+| `Esc` | Generate new practice text |
+| `Backspace` | Erase the previous character |
+| `Ctrl` + `Backspace` | Erase the previous word |
+
+### How Scores Are Calculated
+
+- **CPM** — Correct characters still present divided by elapsed minutes.
+- **Net WPM** — Correct characters still present divided by five, then divided by elapsed minutes.
+- **Raw WPM** — All typed keystrokes divided by five, then divided by elapsed minutes.
+- **Accuracy** — Correct keystrokes divided by all keystrokes, including mistakes that were later erased.
+
+The same formulas apply to both practice languages. Spaces, Thai vowels, and tone marks each count as one character. WPM uses a standard five-character unit. For example, 150 correct characters in 30 seconds gives 300 CPM and 60 WPM. The final results use the same elapsed time as the live scoring, and each displayed metric is rounded independently.
+
+### Custom Typing Sounds
+
+Custom files must be smaller than 3.5 MiB and fit within the available browser storage. If an upload fails, the previous sound is kept. Each keystroke plays up to the first 0.25 seconds of the file, with up to 16 overlapping sounds. Muting stops active custom sounds, and changing the volume also affects sounds that are already playing.
+
+## Project Status
+
+**Version 1.1.0**
+
+English and Thai practice, timed and unlimited sessions, local records, and customization are implemented. GitHub Actions runs the test suite on pushes and pull requests targeting `main`.
